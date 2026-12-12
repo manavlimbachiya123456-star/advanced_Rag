@@ -1,0 +1,57 @@
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+.venv312/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Vector database
+chroma_db/
+chroma.sqlite3
+
+# Hugging Face and model cache
+.cache/
+huggingface/
+models/
+*.safetensors
+*.bin
+*.pt
+
+# Evaluation results
+rag_evaluation.csv
+evaluation_results/
+
+# Logs
+*.log
+logs/
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
