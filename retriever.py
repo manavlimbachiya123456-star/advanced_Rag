@@ -41,7 +41,48 @@ def dense_search(query):
 
 
 def sparse_search(query):
+
+    if bm25_retriever is None:
+        return []
+
     return bm25_retriever.invoke(query)
+
+
+def refresh_bm25():
+
+    global bm25_retriever
+
+    stored = vectorstore.get(
+        include=["documents", "metadatas"]
+    )
+
+    documents = [
+        Document(
+            page_content=text,
+            metadata=meta or {}
+        )
+        for text, meta in zip(
+            stored["documents"],
+            stored["metadatas"]
+        )
+    ]
+
+    if not documents:
+        bm25_retriever = None
+        return 0
+
+    bm25_retriever = BM25Retriever.from_documents(
+        documents
+    )
+
+    bm25_retriever.k = 10
+
+    print("BM25 index updated")
+
+    return len(documents)
+
+
+
 
 
 
